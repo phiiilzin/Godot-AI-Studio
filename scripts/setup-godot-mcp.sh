@@ -6,7 +6,11 @@ echo "This adds a third-party MCP server to your user-level Codex configuration.
 echo "The server can launch projects and execute live GDScript with your OS user permissions."
 echo
 
-if ! command -v python3 >/dev/null 2>&1; then\n  echo "Python 3 is required for the version check. Skipping MCP setup."\n  exit 0\nfi\nif ! command -v codex >/dev/null 2>&1; then
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "Python 3 is required for the version check. Skipping MCP setup."
+  exit 0
+fi
+if ! command -v codex >/dev/null 2>&1; then
   echo "Codex CLI was not found on PATH. Install/enable Codex CLI, then rerun this script."
   exit 0
 fi
