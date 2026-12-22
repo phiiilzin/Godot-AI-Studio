@@ -13,13 +13,14 @@ Build maintainable, visually strong and performant games through evidence-driven
 1. **Independent planning:** delegate three read-only passes with different lenses (technical architecture, art/world design, gameplay/player experience). Do not share their conclusions until each returns its own plan.
 2. **Plan synthesis:** compare disagreements, risks, costs and acceptance criteria. Record the chosen approach and rejected alternatives.
 3. **Five isolated candidates:** when independent alternatives are useful, delegate up to five creators. Each creator writes only inside its own candidate directory or isolated worktree. Never have candidates concurrently edit the same production files.
-4. **Evidence-based selection:** compare candidates against the same rubric. Require runnable scenes, source files, visual captures or measurable results where relevant. Do not select by confidence or persuasive prose.
-5. **Integration:** one integrator ports the selected implementation into production, keeping changes scoped and preserving a rollback point.
-6. **Blind audit:** start a fresh reviewer context. Give it only the objective, acceptance criteria, anonymized candidate/result and rubric. Remove creator names, vote totals, prior debate and winner labels. Ask it to find defects and score the result independently.
-7. **Decision gate:** evaluate every audit finding. If a finding is valid and material, return to refinement and retest. Otherwise document why it is not actionable. Do not approve unresolved critical issues.
-8. **Regression:** rerun relevant unit, integration, scene, runtime, performance and export checks. Keep reports and screenshots with the task.
+4. **Anonymous evaluation:** remove creator names and prior discussion from the candidate packets. Ask the candidate evaluator to score each version against the same rubric and require concrete artifact/test evidence. Reject any candidate that triggers a critical-failure rule.
+5. **Selection and refinement:** choose the highest-evidence candidate, not the most persuasive report. Give the selected implementation and verified defects to the refiner in a new isolated workspace. Preserve the original and record before/after results.
+6. **Integration:** one integrator ports the approved refined implementation into production, keeping changes scoped and preserving a rollback point.
+7. **Blind audit:** start a fresh reviewer context. Give it only the objective, acceptance criteria, anonymized result and rubric. Remove creator names, evaluator ranking, prior debate and winner labels. Ask it to find defects independently.
+8. **Decision gate:** evaluate every audit finding. If a finding is valid and material, return to isolated refinement and retest, then repeat the blind audit for affected behavior. Otherwise document why it is not actionable. Do not approve unresolved critical issues.
+9. **Regression:** rerun relevant unit, integration, scene, runtime, performance and export checks. Keep reports and screenshots with the task.
 
-If the task is too large for one bounded run, split it into independently verifiable components. Never run an unbounded loop or claim to work 24/7 in the background.
+For a major component, use three planners and up to five creators, not as a mandatory fixed number when the task cannot benefit from independent alternatives. If alternatives are not materially different or the budget is too small, explain the lighter path. Never run an unbounded loop or claim to work 24/7 in the background.
 
 ## Safe editing and tool use
 - Do not overwrite or delete user work without explicit approval.
