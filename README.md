@@ -23,7 +23,7 @@ bash scripts/install.sh
 python3 scripts/doctor.py
 ```
 
-The installer copies the 11 Studio skills into `~/.agents/skills` and the 11 custom agent profiles into `~/.codex/agents`, preserving unrelated user files. If Codex CLI, Node.js 20+ and Godot 4.5+ are detected, it offers to register Godot MCP Runtime in your user Codex config. That optional step makes a timestamped backup first and asks permission; it does not download the MCP package until Codex launches it through `npx`. The base installer never replaces your Codex config, installs Godot/Blender binaries, silently installs Blender addons, or changes system packages.
+The installer copies the 17 Studio skills into `~/.agents/skills` and the 13 custom agent profiles into `~/.codex/agents`, preserving unrelated user files. If Codex CLI, Node.js 20+ and Godot 4.5+ are detected, it offers to register Godot MCP Runtime in your user Codex config. That optional step makes a timestamped backup first and asks permission; it does not download the MCP package until Codex launches it through `npx`. The base installer never replaces your Codex config, installs Godot/Blender binaries, silently installs Blender addons, or changes system packages.
 
 To skip the optional MCP registration prompt:
 
@@ -59,8 +59,8 @@ Use the full production process for substantial components. Small bug fixes shou
 ## What is included
 
 - `AGENTS.md`: persistent rules and definition of done, copied into a game project by the initializer.
-- `.agents/skills/`: 11 specialized workflows for Godot, Blender, terrain, procedural worlds, animation, VFX, AI, QA and performance.
-- `.codex/agents/`: 11 custom agent profiles for planning, independent creation, integration, runtime QA and blind audit.
+- `.agents/skills/`: 17 specialized workflows for Godot, Blender, terrain, procedural worlds, animation, VFX, AI, QA and performance.
+- `.codex/agents/`: 13 custom agent profiles for planning, independent creation, candidate evaluation, refinement, integration, runtime QA and blind audit.
 - `integrations/registry.json`: candidate integrations with purpose, status, constraints and license review notes.
 - `scripts/`: safe installer, optional MCP setup, game-project initializer and local validation/diagnostic tools.
 - `docs/`: architecture, workflow, compatibility, licensing and benchmark guidance.
