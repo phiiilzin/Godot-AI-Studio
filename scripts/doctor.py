@@ -19,7 +19,7 @@ REQUIRED = [
     ".codex/config.toml",
     "integrations/registry.json",
     "scripts/validate_registry.py",
-    "scripts/setup-godot-mcp.sh",
+    "scripts/setup-godot-mcp.sh",\n    "scripts/init-game-project.py",\n    "scripts/init-game-project.sh",
 ]
 
 
