@@ -70,9 +70,9 @@ def main() -> int:
     print(f"INFO skills in repository: {skill_count}")
     print(f"INFO custom agents in repository: {agent_count}")
     if skill_count != 17:
-        warnings.append(f"expected 17 skills; found {skill_count}")
+        failures.append(f"expected 17 skills; found {skill_count}")
     if agent_count != 13:
-        warnings.append(f"expected 13 custom agent profiles; found {agent_count}")
+        failures.append(f"expected 13 custom agent profiles; found {agent_count}")
 
     registry_path = ROOT / "integrations/registry.json"
     if registry_path.exists():
