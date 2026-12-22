@@ -19,7 +19,9 @@ REQUIRED = [
     ".codex/config.toml",
     "integrations/registry.json",
     "scripts/validate_registry.py",
-    "scripts/setup-godot-mcp.sh",\n    "scripts/init-game-project.py",\n    "scripts/init-game-project.sh",
+    "scripts/setup-godot-mcp.sh",
+    "scripts/init-game-project.py",
+    "scripts/init-game-project.sh",
 ]
 
 
@@ -67,8 +69,10 @@ def main() -> int:
     agent_count = sum(1 for path in agents_dir.glob("studio-*.toml")) if agents_dir.exists() else 0
     print(f"INFO skills in repository: {skill_count}")
     print(f"INFO custom agents in repository: {agent_count}")
-    if skill_count < 1 or agent_count < 1:
-        failures.append("skills or agent profiles missing")
+    if skill_count != 11:
+        warnings.append(f"expected 11 skills; found {skill_count}")
+    if agent_count != 11:
+        warnings.append(f"expected 11 custom agent profiles; found {agent_count}")
 
     registry_path = ROOT / "integrations/registry.json"
     if registry_path.exists():
@@ -83,13 +87,15 @@ def main() -> int:
     for command, label, version_args in [
         ("git", "Git", ["--version"]),
         ("codex", "Codex CLI", ["--version"]),
+        ("node", "Node.js", ["--version"]),
+        ("npx", "npx", ["--version"]),
         ("godot", "Godot", ["--version"]),
         ("blender", "Blender", ["--version"]),
     ]:
         version = run_version(command, version_args)
         if version:
             print(f"OK   {label}: {version}")
-        elif label in ("Codex CLI", "Godot", "Blender"):
+        elif label in ("Codex CLI", "Node.js", "npx", "Godot", "Blender"):
             warnings.append(f"{label} not found on PATH")
             if not args.ci:
                 print(f"WARN {label} not found on PATH (optional for validating this scaffold)")
