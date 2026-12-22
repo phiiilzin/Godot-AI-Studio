@@ -1,0 +1,7 @@
+# Merge this into ~/.codex/config.toml, or into a trusted game's .codex/config.toml.
+# Replace the sample path with the absolute path to the Godot executable.
+# Requires Node.js 20+ and Godot 4.5+.
+[mcp_servers.godot]
+command = "npx"
+args = ["-y", "godot-mcp-runtime"]
+env = { GODOT_PATH = "/absolute/path/to/Godot" }
