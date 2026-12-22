@@ -22,9 +22,26 @@ jobs:
         run: python scripts/validate_registry.py
       - name: Run scaffold doctor
         run: python scripts/doctor.py --ci
-      - name: Check installer syntax
-        run: bash -n scripts/install.sh && bash -n scripts/setup-godot-mcp.sh && bash -n scripts/init-game-project.sh
-      - name: Compile Python validation scripts
+      - name: Check shell script syntax
+        run: |
+          bash -n scripts/install.sh
+          bash -n scripts/setup-godot-mcp.sh
+          bash -n scripts/init-game-project.sh
+      - name: Compile Python scripts
         run: python -m py_compile scripts/doctor.py scripts/validate_registry.py scripts/init-game-project.py
-      - name: Test safe game project instruction initializer\n        run: |\n          mkdir -p /tmp/godot-studio-fixture\n          touch /tmp/godot-studio-fixture/project.godot\n          printf "# Existing project rules\\n" > /tmp/godot-studio-fixture/AGENTS.md\n          python scripts/init-game-project.py --yes /tmp/godot-studio-fixture\n          grep -q "Existing project rules" /tmp/godot-studio-fixture/AGENTS.md\n          grep -q "BEGIN GODOT AI STUDIO MANAGED BLOCK" /tmp/godot-studio-fixture/AGENTS.md\n          python scripts/init-game-project.py --yes /tmp/godot-studio-fixture\n          test "$(grep -c "BEGIN GODOT AI STUDIO MANAGED BLOCK" /tmp/godot-studio-fixture/AGENTS.md)" -eq 1\n      - name: Validate Codex TOML files
+      - name: Test safe game-project initializer
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          mkdir -p "$tmp/game"
+          touch "$tmp/game/project.godot"
+          printf '%s\n' '# Existing project rules' > "$tmp/game/AGENTS.md"
+          python scripts/init-game-project.py --yes "$tmp/game"
+          grep -q 'Existing project rules' "$tmp/game/AGENTS.md"
+          grep -q 'BEGIN GODOT AI STUDIO MANAGED BLOCK' "$tmp/game/AGENTS.md"
+          python scripts/init-game-project.py --yes "$tmp/game"
+          test "$(grep -c 'BEGIN GODOT AI STUDIO MANAGED BLOCK' "$tmp/game/AGENTS.md")" -eq 1
+      - name: Validate Codex TOML files
         run: python -c "import pathlib,tomllib; files=[pathlib.Path('.codex/config.toml'),*pathlib.Path('.codex/agents').glob('*.toml')]; [tomllib.loads(p.read_text()) for p in files]; print(f'Validated {len(files)} TOML files')"
