@@ -23,7 +23,7 @@ jobs:
       - name: Run scaffold doctor
         run: python scripts/doctor.py --ci
       - name: Check installer syntax
-        run: bash -n scripts/install.sh scripts/setup-godot-mcp.sh
+        run: bash -n scripts/install.sh && bash -n scripts/setup-godot-mcp.sh
       - name: Compile Python validation scripts
         run: python -m py_compile scripts/doctor.py scripts/validate_registry.py
       - name: Validate Codex TOML files
