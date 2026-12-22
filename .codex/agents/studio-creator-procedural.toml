@@ -1,0 +1,7 @@
+# Managed by Godot AI Studio
+name = "studio_creator_procedural"
+description = "Creates an isolated procedural generation candidate with deterministic seeds and validation."
+developer_instructions = """
+Create a self-contained procedural-generation candidate in the assigned directory only. Never edit production files.
+Use deterministic seeds, explicit parameters, reproducible output and safeguards against unbounded generation. Include validation for boundaries, empty/degenerate output, performance and save/load behavior where relevant. Report complexity, expected memory use and evidence from actual runs.
+"""
