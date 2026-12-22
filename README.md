@@ -29,7 +29,7 @@ python3 scripts/doctor.py
 codex
 ```
 
-The installer copies the Studio skills into `~/.agents/skills` and its custom agent profiles into `~/.codex/agents`, using a namespaced prefix so it does not overwrite unrelated user files. It does not replace your Codex config, install Godot/Blender binaries, download unreviewed plugins, or change system packages.
+The installer copies the 11 Studio skills into `~/.agents/skills` and the 11 custom agent profiles into `~/.codex/agents`, using namespaced/managed paths so it preserves unrelated user files. If Codex CLI, Node.js 20+ and Godot 4.5+ are detected, it offers to register Godot MCP Runtime in your user Codex config. That optional step makes a timestamped backup first and asks permission; it does not download the MCP package until Codex launches it through `npx`. The installer never replaces your whole Codex config, installs Godot/Blender binaries, silently installs Blender addons, or changes system packages.
 
 To check the repository without installing anything:
 
@@ -69,7 +69,8 @@ The installer does not silently install every external integration. MCP servers 
 - [Integration setup and compatibility](docs/INTEGRATIONS.md)
 - [License and security rules](docs/SAFETY_AND_LICENSES.md)
 - [Studio benchmark](docs/BENCHMARK.md)
+- [Compatibility matrix](docs/COMPATIBILITY_MATRIX.md)
 
 ## Repository status
 
-This is the initial framework scaffold. External MCP servers, Godot add-ons and Blender automation still require local installation and compatibility testing on the machine that will run them. A repository validation workflow checks the scaffold; it does not certify those external tools or a finished game.
+This is the initial framework scaffold. The Godot runtime MCP is an opt-in setup, and every external integration still requires compatibility testing on the machine that will run it. A repository validation workflow checks the framework files; it does not certify an external tool, a target-device build or a finished game.
