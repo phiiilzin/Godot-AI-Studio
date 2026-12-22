@@ -20,37 +20,47 @@ From your Debian terminal:
 git clone https://github.com/phiiilzin/Godot-AI-Studio.git
 cd Godot-AI-Studio
 bash scripts/install.sh
+python3 scripts/doctor.py
 ```
 
-Then run:
+The installer copies the 11 Studio skills into `~/.agents/skills` and the 11 custom agent profiles into `~/.codex/agents`, preserving unrelated user files. If Codex CLI, Node.js 20+ and Godot 4.5+ are detected, it offers to register Godot MCP Runtime in your user Codex config. That optional step makes a timestamped backup first and asks permission; it does not download the MCP package until Codex launches it through `npx`. The base installer never replaces your Codex config, installs Godot/Blender binaries, silently installs Blender addons, or changes system packages.
+
+To skip the optional MCP registration prompt:
 
 ```bash
-python3 scripts/doctor.py
+GODOT_AI_STUDIO_SKIP_MCP=1 bash scripts/install.sh
+```
+
+## Connect a game project
+
+The Studio repository is tooling, not the actual game. After installing the skills and agents, add the Studio's persistent rules to the Godot project you intend Codex to work on:
+
+```bash
+bash /path/to/Godot-AI-Studio/scripts/init-game-project.sh /path/to/your/game-project
+```
+
+The target must contain `project.godot`. The helper asks before writing, preserves any existing `AGENTS.md` content, refreshes only its own marked block on later runs and backs up an existing file outside the project.
+
+Then start Codex from the game project:
+
+```bash
+cd /path/to/your/game-project
 codex
 ```
 
-The installer copies the 11 Studio skills into `~/.agents/skills` and the 11 custom agent profiles into `~/.codex/agents`, using managed paths so it preserves unrelated user files. If Codex CLI, Node.js 20+ and Godot 4.5+ are detected, it offers to register Godot MCP Runtime in your user Codex config. That optional step makes a timestamped backup first and asks permission; it does not download the MCP package until Codex launches it through `npx`. The base installer never replaces your Codex config, installs Godot/Blender binaries, silently installs Blender addons, or changes system packages. Use `GODOT_AI_STUDIO_SKIP_MCP=1 bash scripts/install.sh` to skip the optional MCP prompt.
+## Start using it
 
-To check the repository without installing anything:
+Give Codex a bounded task. Example:
 
-```bash
-python3 scripts/validate_registry.py
-python3 scripts/doctor.py
-```
-
-## Start using it in a game repository
-
-Open Codex in the actual game repository and give it a bounded task. Example:
-
-> Read the installed Godot AI Studio skills and agents. First inspect this project and its constraints. For this major system, use three independent planning passes, then five isolated candidate implementations if the alternatives are meaningfully different. Compare them against the written acceptance criteria, integrate only the best candidate, run the available Godot tests and runtime checks, then request a blind audit that receives only the specification, anonymized result and scoring rubric. Do not claim success without test evidence. Stop before destructive operations or external purchases.
+> Read the Godot AI Studio instructions, skills and agents. First inspect this project and its constraints. For this major system, use three independent planning passes, then five isolated candidate implementations if the alternatives are meaningfully different. Compare them against the written acceptance criteria, integrate only the best candidate, run the available Godot tests and runtime checks, then request a blind audit that receives only the specification, anonymized result and scoring rubric. Do not claim success without test evidence. Stop before destructive operations or external purchases.
 
 Use the full production process for substantial components. Small bug fixes should use a lighter path so the workflow does not burn time and tokens needlessly.
 
 ## What is included
 
-- `AGENTS.md`: permanent project rules and definition of done.
-- `.agents/skills/`: task-specific workflows for Godot, Blender, terrain, procedural worlds, VFX, AI, QA and performance.
-- `.codex/agents/`: planning, creator, integration, runtime QA and blind-audit agent profiles.
+- `AGENTS.md`: persistent rules and definition of done, copied into a game project by the initializer.
+- `.agents/skills/`: 11 specialized workflows for Godot, Blender, terrain, procedural worlds, animation, VFX, AI, QA and performance.
+- `.codex/agents/`: 11 custom agent profiles for planning, independent creation, integration, runtime QA and blind audit.
 - `integrations/registry.json`: candidate integrations with purpose, status, constraints and license review notes.
 - `scripts/`: safe installer, optional MCP setup, game-project initializer and local validation/diagnostic tools.
 - `docs/`: architecture, workflow, compatibility, licensing and benchmark guidance.
@@ -60,7 +70,7 @@ Use the full production process for substantial components. Small bug fixes shou
 
 No repository can guarantee a perfect game or unlimited autonomous work. Codex subagents consume additional tokens, share the parent session's permission policy, and can conflict if multiple agents edit the same files. The workflow therefore separates planning, isolated candidates, integration and review. Subjective qualities such as fun, fear, pacing and visual taste still need human judgement.
 
-The installer does not silently install every external integration. MCP servers and Godot add-ons have different runtimes, licenses, operating-system support and version requirements. Review `docs/INTEGRATIONS.md` before enabling one.
+The installer does not silently install every external integration. MCP servers and Godot addons have different runtimes, licenses, operating-system support and version requirements. Review `docs/INTEGRATIONS.md` before enabling one. The Godot MCP Runtime is not a sandbox: only use it with projects and scripts you trust.
 
 ## Documentation
 
