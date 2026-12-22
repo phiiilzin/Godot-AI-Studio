@@ -19,6 +19,7 @@ REQUIRED = [
     ".codex/config.toml",
     "integrations/registry.json",
     "scripts/validate_registry.py",
+    "scripts/setup-godot-mcp.sh",
 ]
 
 
@@ -59,6 +60,15 @@ def main() -> int:
         else:
             print(f"FAIL required file missing: {relative}")
             failures.append(relative)
+
+    skills_dir = ROOT / ".agents/skills"
+    agents_dir = ROOT / ".codex/agents"
+    skill_count = sum(1 for path in skills_dir.glob("*/SKILL.md")) if skills_dir.exists() else 0
+    agent_count = sum(1 for path in agents_dir.glob("studio-*.toml")) if agents_dir.exists() else 0
+    print(f"INFO skills in repository: {skill_count}")
+    print(f"INFO custom agents in repository: {agent_count}")
+    if skill_count < 1 or agent_count < 1:
+        failures.append("skills or agent profiles missing")
 
     registry_path = ROOT / "integrations/registry.json"
     if registry_path.exists():
