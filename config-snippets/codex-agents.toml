@@ -1,0 +1,9 @@
+# Optional Codex configuration snippet.
+# Merge this into ~/.codex/config.toml only after inspecting your existing configuration.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 8
+interrupt_message = true
+
+# Subagents inherit the parent session's sandbox and approval settings.
+# Higher concurrency increases token consumption and can increase file conflicts.
