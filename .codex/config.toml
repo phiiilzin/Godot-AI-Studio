@@ -1,0 +1,6 @@
+# Project-scoped Codex settings. These apply when Codex is started in this repository.
+# Subagents inherit the parent session's permission/sandbox settings.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 8
+interrupt_message = true
