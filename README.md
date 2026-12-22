@@ -29,7 +29,7 @@ python3 scripts/doctor.py
 codex
 ```
 
-The installer copies the 11 Studio skills into `~/.agents/skills` and the 11 custom agent profiles into `~/.codex/agents`, using namespaced/managed paths so it preserves unrelated user files. If Codex CLI, Node.js 20+ and Godot 4.5+ are detected, it offers to register Godot MCP Runtime in your user Codex config. That optional step makes a timestamped backup first and asks permission; it does not download the MCP package until Codex launches it through `npx`. The installer never replaces your whole Codex config, installs Godot/Blender binaries, silently installs Blender addons, or changes system packages.
+The installer copies the 11 Studio skills into `~/.agents/skills` and the 11 custom agent profiles into `~/.codex/agents`, using managed paths so it preserves unrelated user files. If Codex CLI, Node.js 20+ and Godot 4.5+ are detected, it offers to register Godot MCP Runtime in your user Codex config. That optional step makes a timestamped backup first and asks permission; it does not download the MCP package until Codex launches it through `npx`. The base installer never replaces your Codex config, installs Godot/Blender binaries, silently installs Blender addons, or changes system packages. Use `GODOT_AI_STUDIO_SKIP_MCP=1 bash scripts/install.sh` to skip the optional MCP prompt.
 
 To check the repository without installing anything:
 
