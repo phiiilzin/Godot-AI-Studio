@@ -2,7 +2,7 @@
 
 **An evidence-driven AI game-development workspace for Godot, Blender and procedural 3D production.**
 
-This repository equips Codex with reusable project guidance, specialized skills, custom subagents, integration records, validation tools and a repeatable production workflow. It is a development framework, not a one-click game generator: it helps agents plan, create, test and improve real projects while keeping decisions, compatibility and evidence visible.
+This repository equips Codex with reusable project guidance, specialized skills, custom subagents, integration records, validation tools and a repeatable production workflow. The initializer copies the Studio rules into the actual game repository so Codex loads them while working on that game. It is a development framework, not a one-click game generator: it helps agents plan, create, test and improve real projects while keeping decisions, compatibility and evidence visible.
 
 ## Supported baseline
 
@@ -52,7 +52,7 @@ Use the full production process for substantial components. Small bug fixes shou
 - `.agents/skills/`: task-specific workflows for Godot, Blender, terrain, procedural worlds, VFX, AI, QA and performance.
 - `.codex/agents/`: planning, creator, integration, runtime QA and blind-audit agent profiles.
 - `integrations/registry.json`: candidate integrations with purpose, status, constraints and license review notes.
-- `scripts/`: safe installer and local validation/diagnostic tools.
+- `scripts/`: safe installer, optional MCP setup, game-project initializer and local validation/diagnostic tools.
 - `docs/`: architecture, workflow, compatibility, licensing and benchmark guidance.
 - `benchmarks/`: a repeatable vertical-slice benchmark to validate the studio before trusting it with a full game.
 
