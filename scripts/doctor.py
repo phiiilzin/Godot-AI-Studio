@@ -69,10 +69,10 @@ def main() -> int:
     agent_count = sum(1 for path in agents_dir.glob("studio-*.toml")) if agents_dir.exists() else 0
     print(f"INFO skills in repository: {skill_count}")
     print(f"INFO custom agents in repository: {agent_count}")
-    if skill_count != 11:
-        warnings.append(f"expected 11 skills; found {skill_count}")
-    if agent_count != 11:
-        warnings.append(f"expected 11 custom agent profiles; found {agent_count}")
+    if skill_count != 17:
+        warnings.append(f"expected 17 skills; found {skill_count}")
+    if agent_count != 13:
+        warnings.append(f"expected 13 custom agent profiles; found {agent_count}")
 
     registry_path = ROOT / "integrations/registry.json"
     if registry_path.exists():
