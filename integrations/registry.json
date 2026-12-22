@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "default_engine": "Godot 4.8",
+  "default_language": "GDScript",
+  "integrations": [
+    {
+      "id": "dcc-mcp-godot",
+      "name": "DCC MCP for Godot",
+      "url": "https://github.com/dcc-mcp/dcc-mcp-godot",
+      "kind": "mcp",
+      "role": "primary_godot_authoring",
+      "status": "candidate_not_installed",
+      "mutates_project": true,
+      "license_review": "verify_upstream_license_and_dependencies",
+      "compatibility": "verify_current_release_godot_version_os_and_architecture",
+      "notes": "Select as the primary Godot authoring MCP only after isolated testing."
+    },
+    {
+      "id": "godot-mcp-runtime",
+      "name": "Godot MCP Runtime",
+      "url": "https://github.com/Erodenn/godot-mcp-runtime",
+      "kind": "mcp",
+      "role": "runtime_testing",
+      "status": "candidate_not_installed",
+      "mutates_project": "verify",
+      "license_review": "verify_upstream_license_and_dependencies",
+      "compatibility": "verify_current_release_godot_version_os_and_architecture",
+      "notes": "Use for runtime evidence only after testing permissions and mutation behavior."
+    },
+    {
+      "id": "mcp-for-blender",
+      "name": "MCP for Blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "kind": "mcp",
+      "role": "blender_authoring",
+      "status": "candidate_not_installed",
+      "mutates_project": true,
+      "license_review": "verify_upstream_license_and_optional_provider_terms",
+      "compatibility": "verify_blender_python_os_and_architecture",
+      "notes": "Do not enable hosted generation providers or paid services without explicit approval."
+    },
+    {
+      "id": "terrain3d",
+      "name": "Terrain3D",
+      "url": "https://github.com/TokisanGames/Terrain3D",
+      "kind": "godot_addon",
+      "role": "heightmap_terrain",
+      "status": "optional_candidate",
+      "mutates_project": true,
+      "license_review": "verify_release_license_and_asset_provenance",
+      "compatibility": "verify_godot_renderer_os_architecture_and_mobile_support",
+      "notes": "Not an MCP server. Mobile performance and native binary support require device tests."
+    },
+    {
+      "id": "godot-voxel",
+      "name": "Godot Voxel Tools",
+      "url": "https://github.com/Zylann/godot_voxel",
+      "kind": "godot_addon",
+      "role": "volumetric_terrain",
+      "status": "optional_alternative",
+      "mutates_project": true,
+      "license_review": "verify_release_license_and_asset_provenance",
+      "compatibility": "verify_godot_release_native_binary_os_and_architecture",
+      "notes": "Use when caves, overhangs or editable volumetric terrain justify it; not a default Terrain3D companion."
+    },
+    {
+      "id": "material-maker",
+      "name": "Material Maker",
+      "url": "https://github.com/RodZill4/material-maker",
+      "kind": "external_authoring_tool",
+      "role": "procedural_materials",
+      "status": "optional_candidate",
+      "mutates_project": false,
+      "license_review": "verify_upstream_license_and_exported_asset_licenses",
+      "compatibility": "verify_current_release_os_and_architecture",
+      "notes": "Check provenance of exported textures/materials and their import cost."
+    },
+    {
+      "id": "limboai",
+      "name": "LimboAI",
+      "url": "https://github.com/limbonaut/limboai",
+      "kind": "godot_addon",
+      "role": "behavior_trees_and_state_machines",
+      "status": "optional_candidate",
+      "mutates_project": true,
+      "license_review": "verify_release_license",
+      "compatibility": "verify_exact_godot_release_and_native_binary_support",
+      "notes": "Native state machines may be enough for simple NPC behavior."
+    },
+    {
+      "id": "dialogic",
+      "name": "Dialogic",
+      "url": "https://github.com/dialogic-godot/dialogic",
+      "kind": "godot_addon",
+      "role": "dialogue_and_narrative",
+      "status": "optional_candidate",
+      "mutates_project": true,
+      "license_review": "verify_release_license",
+      "compatibility": "verify_exact_godot_release",
+      "notes": "Install only if the project needs its dialogue authoring workflow."
+    },
+    {
+      "id": "gdunit4",
+      "name": "GdUnit4",
+      "url": "https://github.com/godot-gdunit-labs/gdUnit4",
+      "kind": "godot_addon",
+      "role": "automated_testing",
+      "status": "optional_candidate",
+      "mutates_project": true,
+      "license_review": "verify_release_license",
+      "compatibility": "verify_exact_godot_release_and_ci_setup",
+      "notes": "Pin a compatible stable release before adding it to a game project."
+    }
+  ]
+}
