@@ -71,3 +71,9 @@ echo "  python3 scripts/doctor.py"
 echo
 echo "Then open your GAME repository in Codex. The Studio skills and custom agents are user-scoped."
 echo "For concurrent subagents, inspect config-snippets/codex-agents.toml and merge it manually if needed."
+echo
+if [ "${GODOT_AI_STUDIO_SKIP_MCP:-0}" != "1" ] && [ -f "$ROOT/scripts/setup-godot-mcp.sh" ]; then
+  bash "$ROOT/scripts/setup-godot-mcp.sh" || {
+    echo "Optional Godot MCP setup was skipped or failed. Skills and agents remain installed."
+  }
+fi
