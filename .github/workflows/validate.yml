@@ -23,4 +23,8 @@ jobs:
       - name: Run scaffold doctor
         run: python scripts/doctor.py --ci
       - name: Check installer syntax
-        run: bash -n scripts/install.sh
+        run: bash -n scripts/install.sh scripts/setup-godot-mcp.sh
+      - name: Compile Python validation scripts
+        run: python -m py_compile scripts/doctor.py scripts/validate_registry.py
+      - name: Validate Codex TOML files
+        run: python -c "import pathlib,tomllib; files=[pathlib.Path('.codex/config.toml'),*pathlib.Path('.codex/agents').glob('*.toml')]; [tomllib.loads(p.read_text()) for p in files]; print(f'Validated {len(files)} TOML files')"
