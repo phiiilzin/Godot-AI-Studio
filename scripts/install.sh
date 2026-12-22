@@ -63,7 +63,7 @@ done
 echo
 echo "Installed or refreshed $installed_skills skills and $installed_agents agent profiles."
 echo "No system packages, Godot binaries, Blender binaries or MCP servers were installed."
-echo "No existing ~/.codex/config.toml file was modified."
+echo "The base install preserves your Codex config; the optional MCP step below asks before adding one entry and makes a backup."
 echo
 echo "Next checks:"
 echo "  python3 scripts/validate_registry.py"
