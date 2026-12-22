@@ -29,6 +29,36 @@ jobs:
           bash -n scripts/init-game-project.sh
       - name: Compile Python scripts
         run: python -m py_compile scripts/doctor.py scripts/validate_registry.py scripts/init-game-project.py
+      - name: Validate skills and custom-agent schemas
+        run: |
+          python - <<'PY'
+          import pathlib
+          import tomllib
+
+          skill_files = sorted(pathlib.Path(".agents/skills").glob("*/SKILL.md"))
+          assert len(skill_files) == 17, f"expected 17 skills, found {len(skill_files)}"
+          for path in skill_files:
+              text = path.read_text(encoding="utf-8")
+              assert text.startswith("---\n"), f"{path} is missing YAML frontmatter"
+              assert "\nname:" in text.split("---", 2)[1], f"{path} is missing name"
+              assert "\ndescription:" in text.split("---", 2)[1], f"{path} is missing description"
+              assert len(text.split("---", 2)) == 3, f"{path} has malformed frontmatter"
+
+          agent_files = sorted(pathlib.Path(".codex/agents").glob("studio-*.toml"))
+          assert len(agent_files) == 13, f"expected 13 agents, found {len(agent_files)}"
+          names = set()
+          for path in agent_files:
+              data = tomllib.loads(path.read_text(encoding="utf-8"))
+              for field in ("name", "description", "developer_instructions"):
+                  assert isinstance(data.get(field), str) and data[field].strip(), f"{path} missing {field}"
+              assert data["name"] not in names, f"duplicate agent name: {data['name']}"
+              names.add(data["name"])
+
+          config = tomllib.loads(pathlib.Path(".codex/config.toml").read_text(encoding="utf-8"))
+          assert config.get("agents", {}).get("enabled") is True
+          assert config.get("agents", {}).get("max_concurrent_threads_per_session", 0) >= 1
+          print(f"Validated {len(skill_files)} skills, {len(agent_files)} agent profiles and Codex settings.")
+          PY
       - name: Test safe game-project initializer
         shell: bash
         run: |
@@ -43,5 +73,20 @@ jobs:
           grep -q 'BEGIN GODOT AI STUDIO MANAGED BLOCK' "$tmp/game/AGENTS.md"
           python scripts/init-game-project.py --yes "$tmp/game"
           test "$(grep -c 'BEGIN GODOT AI STUDIO MANAGED BLOCK' "$tmp/game/AGENTS.md")" -eq 1
-      - name: Validate Codex TOML files
-        run: python -c "import pathlib,tomllib; files=[pathlib.Path('.codex/config.toml'),*pathlib.Path('.codex/agents').glob('*.toml')]; [tomllib.loads(p.read_text()) for p in files]; print(f'Validated {len(files)} TOML files')"
+      - name: Test user-scope installer in isolated HOME
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          mkdir -p "$tmp/home/.codex"
+          printf '%s\n' '# preserve user config' > "$tmp/home/.codex/config.toml"
+          HOME="$tmp/home" GODOT_AI_STUDIO_SKIP_MCP=1 bash scripts/install.sh
+          test "$(find "$tmp/home/.agents/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l)" -eq 17
+          test "$(find "$tmp/home/.codex/agents" -maxdepth 1 -name 'studio-*.toml' | wc -l)" -eq 13
+          grep -q 'preserve user config' "$tmp/home/.codex/config.toml"
+          printf '%s\n' '# unrelated user file' > "$tmp/home/.codex/agents/custom.toml"
+          HOME="$tmp/home" GODOT_AI_STUDIO_SKIP_MCP=1 bash scripts/install.sh
+          grep -q 'unrelated user file' "$tmp/home/.codex/agents/custom.toml"
+          test "$(find "$tmp/home/.agents/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l)" -eq 17
+          test "$(find "$tmp/home/.codex/agents" -maxdepth 1 -name 'studio-*.toml' | wc -l)" -eq 13
