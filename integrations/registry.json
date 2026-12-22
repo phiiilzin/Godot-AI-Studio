@@ -8,24 +8,24 @@
       "name": "DCC MCP for Godot",
       "url": "https://github.com/dcc-mcp/dcc-mcp-godot",
       "kind": "mcp",
-      "role": "primary_godot_authoring",
-      "status": "candidate_not_installed",
+      "role": "advanced_godot_editor_authoring",
+      "status": "optional_candidate_arm64_unverified",
       "mutates_project": true,
       "license_review": "verify_upstream_license_and_dependencies",
-      "compatibility": "verify_current_release_godot_version_os_and_architecture",
-      "notes": "Select as the primary Godot authoring MCP only after isolated testing."
+      "compatibility": "Python_adapter_requires_Python_3.9_plus_and_Godot_4_project; separate_DCCMCP_CLI_has_x86_64_Linux_binaries_only_in_current_release; verify_source_build_and_native_dependencies_for_ARM64",
+      "notes": "Advanced editor bridge with project addon and separate CLI/control plane. Do not select on Linux ARM64 until the full path is built and tested on the target machine."
     },
     {
       "id": "godot-mcp-runtime",
       "name": "Godot MCP Runtime",
       "url": "https://github.com/Erodenn/godot-mcp-runtime",
       "kind": "mcp",
-      "role": "runtime_testing",
-      "status": "candidate_not_installed",
-      "mutates_project": "verify",
-      "license_review": "verify_upstream_license_and_dependencies",
-      "compatibility": "verify_current_release_godot_version_os_and_architecture",
-      "notes": "Use for runtime evidence only after testing permissions and mutation behavior."
+      "role": "recommended_first_runtime_and_testing",
+      "status": "recommended_first_candidate_not_installed",
+      "mutates_project": "runtime_and_project_operations; review_per_tool",
+      "license_review": "MIT_confirmed_from_upstream_repo",
+      "compatibility": "Node.js_20_plus_Godot_4.5_plus; verify_actual_OS_CPU_architecture_and_display",
+      "notes": "npx-based, no project addon; offers runtime screenshots, input simulation and profiling. Not sandboxed: project and live scripts run with local user permissions. Keep confirmation prompts enabled."
     },
     {
       "id": "mcp-for-blender",
