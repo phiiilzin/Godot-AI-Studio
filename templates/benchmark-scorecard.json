@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scoring": {
+    "correctness": 25,
+    "acceptance_criteria": 20,
+    "visual_coherence": 15,
+    "performance": 15,
+    "robustness": 10,
+    "maintainability": 10,
+    "test_evidence": 5
+  },
+  "critical_failure_rule": "Any reproducible blocker in project import, main scene startup, core interaction, data loss or target-platform safety makes the candidate fail regardless of total score.",
+  "minimum_pass_score": 80,
+  "minimum_evidence": [
+    "source_artifacts",
+    "reproduction_steps",
+    "test_commands_and_exit_codes",
+    "runtime_capture_for_visual_or_interactive_work",
+    "known_limitations"
+  ]
+}
