@@ -1,52 +1,75 @@
 # Integrations and compatibility
 
-This document lists candidate tools, not installed or certified dependencies. Verify the current upstream release and the target machine before enabling anything. See [registry.json](../integrations/registry.json).
+This document lists candidate tools, not installed or certified dependencies. Verify the current upstream release and target machine before enabling anything. See [registry.json](../integrations/registry.json).
 
-## Recommended layered approach
+## Recommended order
 
-1. **Godot authoring/editor MCP:** choose one primary server for scene, script and resource operations.
-2. **Runtime verification:** use the same primary server's runtime/testing tools where adequate. Add a second runtime MCP only if it provides a needed capability and is verified not to conflict.
-3. **Blender MCP:** use for Blender scene inspection and controlled Python operations.
-4. **Terrain and content tools:** install as project addons only when the project requires them.
-5. **Automated tests:** use Godot's CLI and a compatible test framework.
+1. Start with **Godot MCP Runtime** for real project inspection, headless scene/script operations, launching the game, screenshots, input simulation and profiling.
+2. Add **Blender MCP** after Blender is installed and its local setup changes have been reviewed.
+3. Consider **DCC MCP for Godot** as an advanced editor integration only after verifying the CLI and native dependencies on the target CPU architecture.
+4. Add terrain, AI, dialogue, material and test addons only when a specific game needs them.
 
-## Godot MCP: recommended first integration
+## Godot MCP Runtime: first integration to try
 
-[DCC MCP for Godot](https://github.com/dcc-mcp/dcc-mcp-godot) is the first authoring candidate. Its current upstream instructions describe a Python adapter, an EditorPlugin inside the target Godot project, a local MCP gateway and a verification lifecycle. The adapter requires Python 3.9+, a Godot 4 project containing project.godot, and the DCC MCP core dependency. Use its current [installation guide](https://github.com/dcc-mcp/dcc-mcp-godot/blob/main/install.md) rather than guessing install flags.
+[Godot MCP Runtime](https://github.com/Erodenn/godot-mcp-runtime) is a TypeScript MCP server with no Godot addon to commit to the project. Its current README requires **Node.js 20+** and **Godot 4.5+**. It provides project/scene/script operations, runtime launch, screenshots, input simulation and profiling. It is MIT licensed.
 
-Its current Codex plugin path is:
+Check prerequisites:
+
+```bash
+node --version
+npm --version
+godot --version
+command -v npx
+```
+
+If Godot is not on PATH, use the full path to the executable. Add the MCP server to Codex (replace the sample path):
+
+```bash
+codex mcp add godot --env GODOT_PATH=/absolute/path/to/Godot -- npx -y godot-mcp-runtime
+```
+
+Alternatively, add a project-scoped entry to the game's `.codex/config.toml` (or merge it into your existing Codex config):
+
+```toml
+[mcp_servers.godot]
+command = "npx"
+args = ["-y", "godot-mcp-runtime"]
+env = { GODOT_PATH = "/absolute/path/to/Godot" }
+```
+
+Restart Codex and check `/mcp` or `codex mcp list`. Ask the agent to call the server's project check and confirm that it reports the expected Godot version before attempting edits.
+
+**Security:** this server does not sandbox the game. The project and live GDScript operations run with the local user's operating-system permissions. Keep Codex's normal approval prompts enabled; do not set `GODOT_MCP_DISABLE_ELICITATION=true` just to avoid confirmations. Do not run an untrusted game project through this server.
+
+The MCP package is designed for Node.js, but that does not certify every Android/proot/ARM64 environment. Test the exact Node, Godot executable, display/headless behavior and file permissions locally before relying on it for production.
+
+## Blender MCP
+
+[MCP for Blender](https://github.com/ahujasid/mcp-for-blender) documents setup through `uvx mcp-for-blender setup`. It can configure Codex and install/enable its Blender addon. Run it only after Blender and `uvx` are installed and after reviewing the current upstream instructions. It changes local Codex configuration and Blender addon state, so it is intentionally not run by the Studio bootstrap installer.
+
+```bash
+uvx mcp-for-blender setup
+```
+
+The repository is GPL-3.0 licensed. Review its license and the terms of any optional provider before using it. Use one MCP server instance at a time for a given Blender session. Review optional providers, network calls and costs before enabling them.
+
+## DCC MCP for Godot: advanced/architecture-dependent option
+
+[DCC MCP for Godot](https://github.com/dcc-mcp/dcc-mcp-godot) is an alternative authoring/editor bridge. Its upstream instructions describe a Python adapter, an EditorPlugin inside the target Godot project, a local MCP gateway and a verification lifecycle. The adapter requires Python 3.9+, a Godot 4 project containing `project.godot`, and the DCC MCP core dependency. Use its current [installation guide](https://github.com/dcc-mcp/dcc-mcp-godot/blob/main/install.md).
+
+Its Codex plugin path is:
 
 ```bash
 codex plugin marketplace add dcc-mcp/dcc-mcp-agent-plugins
 codex plugin add dcc-mcp@dcc-mcp
 ```
 
-The DCC CLI is a separate component from the Godot adapter. Follow the upstream [CLI installation instructions](https://github.com/dcc-mcp/dcc-mcp-cli) and verify that the `dccmcp` command is available. Then, in the actual game project (not this Studio repository), create an isolated Python environment, install the adapter and preview the change first:
+The standalone DCCMCP CLI is a separate component from the Python adapter. Current published Linux standalone CLI binaries are x86-64; do not assume they run on Linux ARM64. A Python adapter being installable does not prove the separate CLI/control plane and native dependencies are compatible. On ARM64, leave this integration disabled until a verified source-build or compatible wheel/binary has been tested on the actual machine.
 
-```bash
-python3 -m venv ~/.local/share/godot-ai-studio/dcc-mcp-venv
-~/.local/share/godot-ai-studio/dcc-mcp-venv/bin/python -m pip install dcc-mcp-godot
-
-~/.local/share/godot-ai-studio/dcc-mcp-venv/bin/dcc-mcp-godot install /path/to/game-project \
-  --dcc-path /path/to/Godot --python ~/.local/share/godot-ai-studio/dcc-mcp-venv/bin/python \
-  --dry-run --json
-```
-
-Read the dry-run output before repeating the command with `--yes`. Start Godot, enable/verify the project adapter as directed by its receipt, then use the documented serve/verify commands and confirm the instance with `dccmcp list`. On Linux ARM64, verify the actual Godot binary and Python package dependencies on the target environment; do not assume every native component has an ARM64 build.
-
-## Blender MCP
-
-[MCP for Blender](https://github.com/ahujasid/mcp-for-blender) currently documents setup via `uvx mcp-for-blender setup`. This can configure Codex and install/enable its Blender addon. Run it only after Blender and `uvx` are installed and after reviewing the current upstream instructions. It changes local Codex configuration and Blender addon state, so it is intentionally not run by the Studio bootstrap installer.
-
-```bash
-uvx mcp-for-blender setup
-```
-
-Use one MCP server instance at a time for a given Blender session. Review all optional providers, network calls and costs before enabling them.
+On a verified supported machine, follow upstream instructions in an isolated Python environment and preview project changes first. Do not copy installation flags from an old tutorial. Avoid running this authoring MCP concurrently with another server that edits the same Godot project.
 
 ## Other candidate projects
 
-- [Godot MCP Runtime](https://github.com/Erodenn/godot-mcp-runtime): optional runtime testing, screenshots, input simulation and profiling bridge. Avoid overlapping edit operations with the primary authoring MCP.
 - [Terrain3D](https://github.com/TokisanGames/Terrain3D): terrain addon, not an MCP server. Verify engine release, renderer, CPU architecture and mobile support. Test on-device early.
 - [Godot Voxel Tools](https://github.com/Zylann/godot_voxel): optional alternative for volumetric terrain, caves or destructible voxel worlds. Do not combine with Terrain3D by default.
 - [Material Maker](https://github.com/RodZill4/material-maker): procedural material authoring candidate.
