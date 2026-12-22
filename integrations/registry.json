@@ -22,7 +22,7 @@
       "kind": "mcp",
       "role": "recommended_first_runtime_and_testing",
       "status": "recommended_first_candidate_not_installed",
-      "mutates_project": "runtime_and_project_operations; review_per_tool",
+      "mutates_project": true,
       "license_review": "MIT_confirmed_from_upstream_repo",
       "compatibility": "Node.js_20_plus_Godot_4.5_plus; verify_actual_OS_CPU_architecture_and_display",
       "notes": "npx-based, no project addon; offers runtime screenshots, input simulation and profiling. Not sandboxed: project and live scripts run with local user permissions. Keep confirmation prompts enabled."
@@ -35,7 +35,7 @@
       "role": "blender_authoring",
       "status": "candidate_not_installed",
       "mutates_project": true,
-      "license_review": "verify_upstream_license_and_optional_provider_terms",
+      "license_review": "GPL-3.0_confirmed; verify_optional_provider_terms_and_asset_provenance",
       "compatibility": "verify_blender_python_os_and_architecture",
       "notes": "Do not enable hosted generation providers or paid services without explicit approval."
     },
