@@ -27,10 +27,9 @@ def main() -> int:
     args = parser.parse_args()
 
     project = Path(args.project).expanduser().resolve()
-    project_file = project / "project.godot"
     target = project / "AGENTS.md"
 
-    if not project.is_dir() or not project_file.is_file():
+    if not project.is_dir() or not (project / "project.godot").is_file():
         print(f"ERROR: {project} is not a Godot project root (project.godot was not found).", file=sys.stderr)
         return 2
     if not SOURCE.is_file():
@@ -42,13 +41,13 @@ def main() -> int:
     existed = target.exists()
     original = target.read_text(encoding="utf-8") if existed else ""
 
-    has_begin = BEGIN in original
-    has_end = END in original
-    if has_begin != has_end:
-        print("ERROR: AGENTS.md contains an unmatched Studio marker. No file was changed.", file=sys.stderr)
+    begin_count = original.count(BEGIN)
+    end_count = original.count(END)
+    if begin_count != end_count or begin_count > 1:
+        print("ERROR: AGENTS.md contains unmatched or duplicate Studio markers. No file was changed.", file=sys.stderr)
         return 2
 
-    if has_begin:
+    if begin_count == 1:
         start = original.index(BEGIN)
         finish = original.index(END, start) + len(END)
         updated = original[:start] + block + original[finish:]
@@ -73,14 +72,16 @@ def main() -> int:
         digest = hashlib.sha256(str(project).encode("utf-8")).hexdigest()[:12]
         backup_dir = Path.home() / ".local" / "state" / "godot-ai-studio" / "backups" / digest
         backup_dir.mkdir(parents=True, exist_ok=True)
-        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
         backup = backup_dir / f"AGENTS.md.{stamp}.bak"
         backup.write_text(original, encoding="utf-8")
         print(f"Backup: {backup}")
 
     temp = target.with_name(f".{target.name}.godot-ai-studio.tmp")
+    mode = (target.stat().st_mode & 0o777) if existed else 0o644
     try:
         temp.write_text(updated, encoding="utf-8")
+        temp.chmod(mode)
         os.replace(temp, target)
     finally:
         if temp.exists():
