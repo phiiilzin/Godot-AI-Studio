@@ -1,5 +1,75 @@
 # Godot AI Studio
 
-A modular, evidence-driven AI-assisted game development workspace for Godot and Blender.
+**An evidence-driven AI game-development workspace for Godot, Blender and procedural 3D production.**
 
-The first setup commit is being prepared. See the installation and architecture documentation as the scaffold is completed.
+This repository equips Codex with reusable project guidance, specialized skills, custom subagents, integration records, validation tools and a repeatable production workflow. It is a development framework, not a one-click game generator: it helps agents plan, create, test and improve real projects while keeping decisions, compatibility and evidence visible.
+
+## Supported baseline
+
+- Godot 4.8 projects using GDScript (the configured default; project-specific versions can differ).
+- Blender as the general-purpose 3D creation tool.
+- Linux/Debian as the primary automation environment.
+- Android/mobile and desktop targets, selected per game.
+- Codex CLI with project skills and custom subagents.
+
+## Install
+
+From your Debian terminal:
+
+```bash
+git clone https://github.com/phiiilzin/Godot-AI-Studio.git
+cd Godot-AI-Studio
+bash scripts/install.sh
+```
+
+Then run:
+
+```bash
+python3 scripts/doctor.py
+codex
+```
+
+The installer copies the Studio skills into `~/.agents/skills` and its custom agent profiles into `~/.codex/agents`, using a namespaced prefix so it does not overwrite unrelated user files. It does not replace your Codex config, install Godot/Blender binaries, download unreviewed plugins, or change system packages.
+
+To check the repository without installing anything:
+
+```bash
+python3 scripts/validate_registry.py
+python3 scripts/doctor.py
+```
+
+## Start using it in a game repository
+
+Open Codex in the actual game repository and give it a bounded task. Example:
+
+> Read the installed Godot AI Studio skills and agents. First inspect this project and its constraints. For this major system, use three independent planning passes, then five isolated candidate implementations if the alternatives are meaningfully different. Compare them against the written acceptance criteria, integrate only the best candidate, run the available Godot tests and runtime checks, then request a blind audit that receives only the specification, anonymized result and scoring rubric. Do not claim success without test evidence. Stop before destructive operations or external purchases.
+
+Use the full production process for substantial components. Small bug fixes should use a lighter path so the workflow does not burn time and tokens needlessly.
+
+## What is included
+
+- `AGENTS.md`: permanent project rules and definition of done.
+- `.agents/skills/`: task-specific workflows for Godot, Blender, terrain, procedural worlds, VFX, AI, QA and performance.
+- `.codex/agents/`: planning, creator, integration, runtime QA and blind-audit agent profiles.
+- `integrations/registry.json`: candidate integrations with purpose, status, constraints and license review notes.
+- `scripts/`: safe installer and local validation/diagnostic tools.
+- `docs/`: architecture, workflow, compatibility, licensing and benchmark guidance.
+- `benchmarks/`: a repeatable vertical-slice benchmark to validate the studio before trusting it with a full game.
+
+## Important limits
+
+No repository can guarantee a perfect game or unlimited autonomous work. Codex subagents consume additional tokens, share the parent session's permission policy, and can conflict if multiple agents edit the same files. The workflow therefore separates planning, isolated candidates, integration and review. Subjective qualities such as fun, fear, pacing and visual taste still need human judgement.
+
+The installer does not silently install every external integration. MCP servers and Godot add-ons have different runtimes, licenses, operating-system support and version requirements. Review `docs/INTEGRATIONS.md` before enabling one.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Production workflow](docs/WORKFLOW.md)
+- [Integration setup and compatibility](docs/INTEGRATIONS.md)
+- [License and security rules](docs/SAFETY_AND_LICENSES.md)
+- [Studio benchmark](docs/BENCHMARK.md)
+
+## Repository status
+
+This is the initial framework scaffold. External MCP servers, Godot add-ons and Blender automation still require local installation and compatibility testing on the machine that will run them. A repository validation workflow checks the scaffold; it does not certify those external tools or a finished game.
